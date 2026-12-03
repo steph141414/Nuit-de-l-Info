@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <title>Roulette</title>
+    <link href="style_wheel.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <!-- Popup d'autorisation du son -->
+    <div id="sound-modal" class="modal-overlay">
+      <div class="modal-box">
+        <h2>Activer les effets sonores ?</h2>
+        <p>Pour une meilleure immersion dans le casino, activez le son.</p>
+        <div class="modal-buttons">
+          <button id="enable-sound-btn">Activer le son 🔊</button>
+          <button id="mute-sound-btn" class="secondary">Continuer sans son 🔇</button>
+        </div>
+      </div>
+    </div>
+    <div class="score-board">
+      Points : <span class="global-score-value">0</span>🪙
+    </div>
+    <div class="roulette-container">
+      <div class="pointer">▼</div>
+      <div id="wheel" class="wheel"></div>
+    </div>
+    <button id="spin-btn">Lancer la roulette</button>
+    <p id="result">Prêt à jouer</p>
+
+    <script src="score.js"></script>
+    <script src="script_wheel.js"></script>
+  </body>
+</html>
