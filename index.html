@@ -3,107 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<<<<<<< HEAD
-    <title>Musée</title>
+    <title>Musée & Fresque Jump</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-        <div class="fresque">
-            <div class="etape">
-                <div class="entete-annee">
-                    <span class="annee">2006</span>
-                </div>
+    <button id="play-game-btn" title="Jouer à Fresque Jump">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Tux">
+    </button>
 
-                <div class="contenu">
-                    <h3><a href="pages/page06-11.html" class="lien-bloc">Titre</a></h3>
-                    <p>Tout le contenu de 2006 est affiché ici directement.</p>
-                </div>
+    <div class="fresque">
+        <div class="etape">
+            <div class="entete-annee">
+                <span class="annee">2006</span>
             </div>
+            <div class="contenu">
+                <h3><a href="pages/page06-11.html" class="lien-bloc">Titre</a></h3>
+                <p>Tout le contenu de 2006 est affiché ici directement.</p>
+            </div>
+        </div>
+        <div class="etape">
+            <div class="entete-annee">
+                <span class="annee">2011</span>
+            </div>
+            <div class="contenu">
+                <h3><a href="pages/page11-16.html" class="lien-bloc">Titre</a></h3>
+                <p>Tout le contenu de 2011 est affiché ici directement.</p>
+            </div>
+        </div>
+        <div class="etape">
+            <div class="entete-annee">
+                <span class="annee">2016</span>
+            </div>
+            <div class="contenu">
+            <h3><a href="pages/page16-21.html" class="lien-bloc">Titre pour 2016</a></h3>
+            <p>Tout le contenu de 2016 est affiché ici directement.</p>
+            </div>
+        </div>
+        <div class="etape">
+            <div class="entete-annee">
+                <span class="annee">2021</span>
+            </div>
+            <div class="contenu">
+            <h3><a href="pages/page21-26.html" class="lien-bloc">Titre pour 2021</a></h3>
+            <p>Tout le contenu de 2021 est affiché ici directement.</p>
+            </div>
+        </div>
+        <div class="etape">
+            <div class="entete-annee">
+                <span class="annee">2026</span>
+            </div>
+            <div class="contenu">
+            <h3><a href="pages/page26-31.html" class="lien-bloc">Titre pour 2026</a></h3>
+            <p>Tout le contenu de 2026 est affiché ici directement.</p>
+            </div>
+        </div>
+        <div class="etape">
+            <div class="entete-annee">
+                <span class="annee">2031</span>
+            </div>
+            <div class="contenu">
+            <h3><a href="pages/page31-36.html" class="lien-bloc">Titre pour 2031</a></h3>
+            <p>Tout le contenu de 2031 est affiché ici directement.</p>
+            </div>
+        </div>
+        <div class="etape">
+            <div class="entete-annee">
+                <span class="annee">2036</span>
+            </div>
+            <div class="contenu">
+            <h3><a href="pages/page36-41.html" class="lien-bloc">Titre pour 2036</a></h3>
+            <p>Tout le contenu de 2036 est affiché ici directement.</p>
+            </div>
+        </div>
+        <div class="etape">
+            <div class="entete-annee">
+                <span class="annee">2041</span>
+            </div>
+            <div class="contenu">
+            <h3><a href="pages/page41-46.html" class="lien-bloc">Titre pour 2041</a></h3>
+            <p>Tout le contenu de 2041 est affiché ici directement.</p>
+            </div>
+        </div>
+    </div>
 
-            <div class="etape">
-                <div class="entete-annee">
-                    <span class="annee">2011</span>
+    <div id="game-overlay" class="hidden">
+        <div id="game-container">
+            <canvas id="gameCanvas" width="400" height="600"></canvas>
+            <div id="ui-layer">
+                <div id="start-screen">
+                    <h1>Fresque Jump</h1>
+                    <button id="start-btn">Jouer</button>
+                    <button class="exit-btn">Quitter le jeu</button>
                 </div>
-                <div class="contenu">
-                    <h3><a href="pages/page11-16.html" class="lien-bloc">Titre</a></h3>
-                    <p>Tout le contenu de 2011 est affiché ici directement.</p>
+                <div id="game-over-screen" class="hidden">
+                    <h2>Fin de la visite</h2>
+                    <p>Score : <span id="final-score">0</span></p>
+                    <button id="restart-btn">Rejouer</button>
+                    <button class="exit-btn">Quitter le jeu</button>
                 </div>
-            </div>
-
-            <div class="etape">
-                <div class="entete-annee">
-                    <span class="annee">2016</span>
-                </div>
-                <div class="contenu">
-                <h3><a href="pages/page16-21.html" class="lien-bloc">Titre pour 2016</a></h3>
-                <p>Tout le contenu de 2016 est affiché ici directement.</p>
-                </div>
-            </div>
-
-            <div class="etape">
-                <div class="entete-annee">
-                    <span class="annee">2021</span>
-                </div>
-                <div class="contenu">
-                <h3><a href="pages/page21-26.html" class="lien-bloc">Titre pour 2021</a></h3>
-                <p>Tout le contenu de 2021 est affiché ici directement.</p>
-                </div>
-            </div>
-
-            <div class="etape">
-                <div class="entete-annee">
-                    <span class="annee">2026</span>
-                </div>
-                <div class="contenu">
-                <h3><a href="pages/page26-31.html" class="lien-bloc">Titre pour 2026</a></h3>
-                <p>Tout le contenu de 2026 est affiché ici directement.</p>
-                </div>
-            </div>
-            
-            <div class="etape">
-                <div class="entete-annee">
-                    <span class="annee">2031</span>
-                </div>
-                <div class="contenu">
-                <h3><a href="pages/page31-36.html" class="lien-bloc">Titre pour 2031</a></h3>
-                <p>Tout le contenu de 2031 est affiché ici directement.</p>
-                </div>
-            </div>
-
-            <div class="etape">
-                <div class="entete-annee">
-                    <span class="annee">2036</span>
-                </div>
-                <div class="contenu">
-                <h3><a href="pages/page36-41.html" class="lien-bloc">Titre pour 2036</a></h3>
-                <p>Tout le contenu de 2036 est affiché ici directement.</p>
-                </div>
-            </div>
-
-            <div class="etape">
-                <div class="entete-annee">
-                    <span class="annee">2041</span>
-                </div>
-                <div class="contenu">
-                <h3><a href="pages/page41-46.html" class="lien-bloc">Titre pour 2041</a></h3>
-                <p>Tout le contenu de 2041 est affiché ici directement.</p>
+                <div id="hud" class="hidden">
+                    <div id="score-display">Score : <span id="current-score">0</span></div>
+                    <button class="exit-btn small-exit">Retour à la fresque</button>
                 </div>
             </div>
         </div>
-=======
-    <title>Musée du futur super bien</title>
-</head>
-<body>
-    <div>
-        <a href="pages/page06-11.html">page06-11</a>
-        <a href="pages/page11-16.html">page11-16</a>
-        <a href="pages/page16-21.html">page16-21</a>
-        <a href="pages/page21-26.html">page21-26</a>
-        <a href="pages/page26-31.html">page26-31</a>
-        <a href="pages/page31-36.html">page31-36</a>
-        <a href="pages/page36-41.html">page36-41</a>
-        <a href="pages/page41-46.html">page41-46</a>
     </div>
->>>>>>> c1248131f13a21fce2761bd7271facaf49212a35
+
+    <script src="script.js"></script>
 </body>
 </html>
