@@ -1,0 +1,154 @@
+:root {
+  --ligne: #cbd5e1;
+  --accent: #0f766e;
+  --texte: #1e293b;
+  --muted: #64748b;
+  --carte: #ffffff;
+  --fond: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  padding: 40px 20px;
+}
+
+body > div:first-child {
+  max-width: 720px;
+  margin: 0 auto 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body > div:first-child a {
+  text-decoration: none;
+  color: var(--texte);
+  background: var(--carte);
+  border: 1px solid #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+body > div:first-child a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fresque {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-left: 44px;
+}
+
+.fresque::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 10px;
+  width: 3px;
+  background-color: var(--ligne);
+}
+
+.etape {
+  position: relative;
+  margin-bottom: 32px;
+  cursor: pointer;
+}
+
+.etape::before {
+  content: "";
+  position: absolute;
+  left: -39px;
+  top: 8px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--carte);
+  box-shadow: 0 0 0 2px var(--accent);
+  z-index: 2;
+}
+
+.entete-annee {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.entete-annee::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background-color: var(--ligne);
+  margin-left: -34px;
+}
+
+.annee {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.contenu {
+  background: var(--carte);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.etape:hover .contenu {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.lien-bloc {
+  text-decoration: none;
+  color: inherit;
+}
+
+.lien-bloc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.contenu h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.contenu p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.contenu h3,
+.contenu h3 a,
+.lien-bloc {
+  border: none;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+.fresque .contenu h3 a.lien-bloc {
+  border: none;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  font-size: inherit;
+}
