@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>418 I'm a teapot</title>
+  <style>
+    body {
+      margin: auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, sans-serif;
+      background: #4b3621;
+      color: #f3e5d0;
+      text-align: center;
+    }
+    .teapot { font-size: 7rem; }
+    h1 { font-size: 5rem; margin: 0; color: #e0a458; }
+    p  { font-size: 1.2rem; max-width: 32ch; }
+    .btn {
+      margin-top: 24px;
+      padding: 12px 28px;
+      background: #e0a458;
+      color: #4b3621;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #f3c585; }
+    #vert{ 
+      color: green;
+      
+    }
+  </style> 
+</head>
+<body>
+  <div class="teapot">🫖</div>
+  <h1>Error 418</h1>
+  <h2>I'm a teapot</h2>
+  <p>Le serveur refuse de préparer du café : c'est une théière.</p>
+  <p id="vert">##Bug N°1 : pas de café</p>
+  <a class="btn" href="index.html">Retour à l'accueil</a>
+</body>
+</html>
