@@ -1,6 +1,7 @@
 :root {
   --ligne: #cbd5e1;
   --accent: #0f766e;
+  --accent-doux: rgba(15, 118, 110, 0.08);
   --texte: #1e293b;
   --muted: #64748b;
   --carte: #ffffff;
@@ -13,41 +14,144 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--fond);
   color: var(--texte);
-  padding: 40px 20px;
-}
-
-body > div:first-child:not(#game-overlay):not(.fresque) {
-  max-width: 720px;
-  margin: 0 auto 32px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-body > div:first-child a {
+/* Header fixe style Apple */
+.header-apple {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  height: 44px;
+  background: rgba(242, 242, 247, 0.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.header-inner {
+  max-width: 720px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-lien {
   text-decoration: none;
   color: var(--texte);
-  background: var(--carte);
-  border: 1px solid #e2e8f0;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
 }
 
-body > div:first-child a:hover {
-  border-color: var(--accent);
+.header-lien:hover {
   color: var(--accent);
 }
 
+/* Contenu principal */
+main {
+  flex: 1;
+  padding: 36px 20px 0;
+}
+
+/* Bloc d'accueil du musée */
+.accueil-musee {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  background: var(--carte);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 28px 32px;
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+  scroll-margin-top: 64px;
+}
+
+.badge-voyage {
+  display: inline-block;
+  background: var(--accent-doux);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.accueil-musee h1 {
+  font-size: 1.85rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--texte);
+  margin-bottom: 6px;
+}
+
+.accueil-musee .accroche {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.accueil-musee p {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.accueil-musee p strong {
+  color: var(--texte);
+  font-weight: 600;
+}
+
+.accueil-actions {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bouton-principal {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 9px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bouton-principal:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* Frise chronologique */
 .fresque {
   position: relative;
   max-width: 720px;
   margin: 0 auto;
   padding-left: 44px;
+  scroll-margin-top: 64px;
 }
 
 .fresque::before {
@@ -64,6 +168,14 @@ body > div:first-child a:hover {
   position: relative;
   margin-bottom: 32px;
   cursor: pointer;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.etape.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .etape::before {
@@ -153,149 +265,29 @@ body > div:first-child a:hover {
   font-size: inherit;
 }
 
-/* --- Styles du Jeu --- */
-
-#play-game-btn {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  width: 60px;
-  height: 60px;
-  cursor: pointer;
-  z-index: 50;
-  transition: transform 0.2s;
-  background: none;
-  border: none;
-  padding: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* Zone d'espace en fin de page */
+.fin-de-page {
+  height: 80px;
 }
 
-#play-game-btn img {
+/* Footer */
+footer {
+  max-width: 720px;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.2));
-}
-
-#play-game-btn:hover {
-  transform: scale(1.1);
-}
-
-#game-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(248, 250, 252, 0.95);
-  z-index: 100;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-#game-overlay.hidden {
-  display: none !important;
-}
-
-#game-container {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  max-width: calc(100vh * (2 / 3));
-  max-height: calc(100vw * (3 / 2));
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  background-color: var(--fond);
-  border: 2px solid var(--ligne);
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-#ui-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  margin: 40px auto 40px;
+  padding: 20px 20px 0;
+  border-top: 1px solid #e2e8f0;
   text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
-#start-screen, #game-over-screen {
-  background: var(--carte);
-  padding: 30px;
-  border-radius: 12px;
-  pointer-events: auto;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
-  border: 1px solid #e2e8f0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+@media (max-width: 600px) {
+  .accueil-musee {
+    padding: 22px 20px;
+  }
 
-h1, h2 {
-  margin-top: 0;
-  color: var(--texte);
-}
-
-button {
-  padding: 12px 24px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  background-color: var(--accent);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  transition: opacity 0.2s, background-color 0.2s;
-}
-
-button:hover {
-  opacity: 0.9;
-}
-
-.exit-btn {
-  background-color: var(--muted);
-}
-
-.hidden {
-  display: none !important;
-}
-
-#hud {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  right: 15px;
-  display: flex;
-  justify-content: space-between;
-  pointer-events: auto;
-}
-
-#score-display {
-  font-size: 18px;
-  font-weight: bold;
-  color: var(--texte);
-  background: var(--carte);
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-}
-
-.small-exit {
-  padding: 8px 12px;
-  font-size: 14px;
+  .accueil-musee h1 {
+    font-size: 1.5rem;
+  }
 }
