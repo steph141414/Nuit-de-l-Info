@@ -158,3 +158,118 @@ if (toggleSoundBtn) {
         toggleSoundBtn.textContent = soundEnabled ? "🔊" : "🔇";
     });
 }
+
+/* ------------------------- Partie Shop & Thèmes ------------------------------- */
+const shopModal = document.getElementById("shop-modal");
+const openShopBtn = document.getElementById("open-shop-btn");
+const closeShopBtn = document.getElementById("close-shop-btn");
+const themeButtons = document.querySelectorAll(".buy-btn");
+
+let unlockedThemes = JSON.parse(sessionStorage.getItem("casino_unlocked_themes")) || {};
+let activeTheme = sessionStorage.getItem("casino_active_theme") || "none";
+let themeInterval = null;
+
+function stopThemeEffects() {
+  if (themeInterval) {
+    clearInterval(themeInterval);
+    themeInterval = null;
+  }
+}
+
+function startSnow() {
+  stopThemeEffects();
+  themeInterval = setInterval(() => {
+    const flake = document.createElement("div");
+    flake.className = "snowflake";
+    flake.textContent = "❄";
+    flake.style.left = Math.random() * 100 + "vw";
+    flake.style.fontSize = (Math.random() * 14 + 10) + "px";
+    flake.style.opacity = Math.random() * 0.7 + 0.3;
+
+    const duration = Math.random() * 3 + 3;
+    flake.style.animationDuration = duration + "s";
+
+    document.body.appendChild(flake);
+    setTimeout(() => flake.remove(), duration * 1000);
+  }, 200);
+}
+
+function startFireworks() {
+  stopThemeEffects();
+  const colors = ["#ff0055", "#ffd166", "#00f5d4", "#ff9f1c", "#ffffff", "#b5179e"];
+
+  themeInterval = setInterval(() => {
+    const centerX = Math.random() * 80 + 10
+    const centerY = Math.random() * 50 + 10; 
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    for (let i = 0; i < 48; i++) {
+      const spark = document.createElement("div");
+      spark.className = "firework-particle";
+      spark.style.left = centerX + "vw";
+      spark.style.top = centerY + "vh";
+      spark.style.backgroundColor = color;
+      spark.style.boxShadow = "0 0 6px " + color;
+
+      const angle = (Math.PI * 2 * i) / 24;
+      const distance = Math.random() * 90 + 40;
+      spark.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+      spark.style.setProperty("--dy", Math.sin(angle) * distance + "px");
+
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 1000);
+    }
+  }, 1200);
+}
+
+function updateThemeState() {
+  stopThemeEffects();
+  if (activeTheme === "christmas") startSnow();
+  if (activeTheme === "newyear") startFireworks();
+
+  themeButtons.forEach((btn) => {
+    const theme = btn.dataset.theme;
+    const cost = btn.dataset.cost;
+
+    btn.classList.remove("active-theme");
+    if (activeTheme === theme) {
+      btn.textContent = "Actif ✓";
+      btn.classList.add("active-theme");
+    } else if (unlockedThemes[theme]) {
+      btn.textContent = "Activer";
+    } else {
+      btn.textContent = cost + " pts";
+    }
+  });
+}
+
+if (openShopBtn) openShopBtn.addEventListener("click", () => shopModal.style.display = "flex");
+if (closeShopBtn) closeShopBtn.addEventListener("click", () => shopModal.style.display = "none");
+
+themeButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const theme = btn.dataset.theme;
+    const cost = Number(btn.dataset.cost);
+
+    if (unlockedThemes[theme]) {
+      activeTheme = (activeTheme === theme) ? "none" : theme;
+      sessionStorage.setItem("casino_active_theme", activeTheme);
+      updateThemeState();
+      return;
+    }
+
+    if (ScoreManager.getScore() >= cost) {
+      ScoreManager.addPoints(-cost);
+      unlockedThemes[theme] = true;
+      activeTheme = theme;
+      sessionStorage.setItem("casino_unlocked_themes", JSON.stringify(unlockedThemes));
+      sessionStorage.setItem("casino_active_theme", activeTheme);
+      playSound("win");
+      updateThemeState();
+    } else {
+      alert("Pas assez de points !");
+    }
+  });
+});
+
+updateThemeState();

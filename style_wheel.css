@@ -145,3 +145,95 @@ button.secondary {
   padding: 8px 12px;
   font-size: 18px;
 }
+
+.shop-btn {
+  margin-left: 16px;
+  padding: 6px 14px;
+  font-size: 16px;
+}
+
+.shop-box {
+  max-width: 460px;
+  width: 90%;
+}
+
+.shop-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  text-align: left;
+}
+
+.shop-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid #ffd166;
+  padding: 12px;
+  border-radius: 8px;
+  gap: 12px;
+}
+
+.shop-item p {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  color: #ccc;
+}
+
+.buy-btn {
+  white-space: nowrap;
+  padding: 8px 14px;
+}
+
+.buy-btn.owned {
+  background-color: #2a9d8f;
+  color: white;
+  cursor: default;
+}
+
+/* Bouton thème actif */
+.buy-btn.active-theme {
+  background-color: #2a9d8f;
+  color: white;
+}
+
+/* Flocons de neige (Thème Noël) */
+.snowflake {
+  position: fixed;
+  top: -15px;
+  color: white;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+  animation: snow-fall linear forwards;
+}
+
+@keyframes snow-fall {
+  to {
+    transform: translateY(105vh) rotate(360deg);
+  }
+}
+
+/* Particules de feux d'artifice (Thème Nouvel An) */
+.firework-particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  animation: firework-explode 1s ease-out forwards;
+}
+
+@keyframes firework-explode {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0);
+    opacity: 0;
+  }
+}
