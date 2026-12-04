@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tux is watching you</title>
+  <style>
+    body {
+      margin: auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, sans-serif;
+      background: #1e2430;
+      color: #e8ecf2;
+      text-align: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Tux en gros, en fond (ratio du SVG : 512x607) */
+    .tux-wrap {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: min(100vw, calc(100vh * 512 / 607));
+      aspect-ratio: 512 / 607;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .tux-wrap img, .tux-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .tux-wrap img { opacity: 0.25; }
+    .tux-wrap svg { overflow: visible; }
+    .laser { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: 0.65; } }
+    @media (prefers-reduced-motion: reduce) { .laser { animation: none; } }
+    h1 { font-size: clamp(2.2rem, 8vw, 5rem); margin: 0; color: #f5a623; text-shadow: 0 2px 12px #1e2430; }
+    p  { font-size: 1.2rem; max-width: 32ch; text-shadow: 0 1px 8px #1e2430; }
+    .btn {
+      margin-top: 24px;
+      padding: 12px 28px;
+      background: #f5a623;
+      color: #1e2430;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #ffc85a; }
+    #vert {
+      color: #2ecc40;
+      text-shadow: 0 1px 8px #1e2430;
+    }
+  </style>
+</head>
+<body>
+  <div class="tux-wrap" aria-hidden="true">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg" alt="">
+    <!-- Yeux laser : coordonnées des yeux dans le repère 512x607, à ajuster si besoin
+         œil gauche = (222,125), œil droit = (292,125) -->
+    <svg viewBox="0 0 512 607" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="6"/>
+        </filter>
+      </defs>
+      <g class="laser">
+        <!-- halo -->
+        <g stroke="#ff2a2a" stroke-width="14" stroke-linecap="round" filter="url(#glow)">
+          <line x1="222" y1="125" x2="-500" y2="420"/>
+          <line x1="292" y1="125" x2="1012" y2="420"/>
+        </g>
+        <!-- faisceau -->
+        <g stroke="#ff6b6b" stroke-width="5" stroke-linecap="round">
+          <line x1="222" y1="125" x2="-500" y2="420"/>
+          <line x1="292" y1="125" x2="1012" y2="420"/>
+        </g>
+        <g stroke="#fff" stroke-width="1.8" stroke-linecap="round">
+          <line x1="222" y1="125" x2="-500" y2="420"/>
+          <line x1="292" y1="125" x2="1012" y2="420"/>
+        </g>
+        <!-- yeux -->
+        <circle cx="222" cy="125" r="14" fill="#ff2a2a" filter="url(#glow)"/>
+        <circle cx="292" cy="125" r="14" fill="#ff2a2a" filter="url(#glow)"/>
+        <circle cx="222" cy="125" r="5" fill="#fff"/>
+        <circle cx="292" cy="125" r="5" fill="#fff"/>
+      </g>
+    </svg>
+  </div>
+
+  <h1>Tux is watching you</h1>
+  <h2>Ton trafic a été détourné. Tout passe par lui maintenant.</h2>
+  <p id="vert">##Bug N°2 : Tux rule the world</p>
+  <a class="btn" href="index.html">Retour à l'accueil</a>
+</body>
+</html>
