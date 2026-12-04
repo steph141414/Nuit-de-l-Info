@@ -291,3 +291,153 @@ footer {
     font-size: 1.5rem;
   }
 }
+
+/* --- Styles du Jeu --- */
+
+#play-game-btn {
+  position: fixed;
+  bottom: 20px; /* Positionnement en bas */
+  right: 20px; /* Positionnement à droite */
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  z-index: 105; /* Au dessus de l'entête Apple et du contenu */
+  transition: transform 0.2s;
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#play-game-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.3));
+}
+
+#play-game-btn:hover {
+  transform: scale(1.1);
+}
+
+#game-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(248, 250, 252, 0.95);
+  z-index: 200; /* Au dessus de tout */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#game-overlay.hidden {
+  display: none !important;
+}
+
+#game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  max-width: calc(100vh * (2 / 3));
+  max-height: calc(100vw * (3 / 2));
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  background-color: var(--fond);
+  border: 2px solid var(--ligne);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#ui-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#start-screen, #game-over-screen {
+  background: var(--carte);
+  padding: 30px;
+  border-radius: 12px;
+  pointer-events: auto;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#start-screen h1, #game-over-screen h2 {
+  margin-top: 0;
+  color: var(--texte);
+  font-size: 1.85rem;
+  letter-spacing: -0.02em;
+}
+
+button.game-btn, #ui-layer button {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+button.game-btn:hover, #ui-layer button:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.exit-btn {
+  background-color: var(--muted) !important;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#hud {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: auto;
+}
+
+#score-display {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--texte);
+  background: var(--carte);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.small-exit {
+  padding: 8px 12px;
+  font-size: 14px;
+}

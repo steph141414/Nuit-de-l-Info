@@ -8,6 +8,11 @@
 </head>
 <body>
 
+    <!-- Bouton Tux pour lancer le jeu -->
+    <button id="play-game-btn" title="Jouer à Fresque Jump">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Tux">
+    </button>
+
     <header class="header-apple">
         <nav class="header-inner">
             <a href="#accueil" class="header-lien">Accueil</a>
@@ -86,6 +91,30 @@
     <footer>
         <p>Réalisé par le groupe red.</p>
     </footer>
+
+    <!-- Superposition du mini-jeu -->
+    <div id="game-overlay" class="hidden">
+        <div id="game-container">
+            <canvas id="gameCanvas" width="400" height="600"></canvas>
+            <div id="ui-layer">
+                <div id="start-screen">
+                    <h1>Fresque Jump</h1>
+                    <button id="start-btn">Jouer</button>
+                    <button class="exit-btn">Quitter le jeu</button>
+                </div>
+                <div id="game-over-screen" class="hidden">
+                    <h2>Fin de la visite</h2>
+                    <p>Score : <span id="final-score">0</span></p>
+                    <button id="restart-btn">Rejouer</button>
+                    <button class="exit-btn">Quitter le jeu</button>
+                </div>
+                <div id="hud" class="hidden">
+                    <div id="score-display">Score : <span id="current-score">0</span></div>
+                    <button class="exit-btn small-exit">Retour à la fresque</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js" defer></script>
 </body>
