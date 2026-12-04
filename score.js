@@ -2,18 +2,18 @@ const ScoreManager = {
   storageKey: "global_casino_score",
 
   getScore() {
-    return Number(sessionStorage.getItem(this.storageKey)) || 0;
+    return Number(localStorage.getItem(this.storageKey)) || 0;
   },
 
   addPoints(points) {
     const newScore = Math.max(0, this.getScore() + points);
-    sessionStorage.setItem(this.storageKey, newScore);
+    localStorage.setItem(this.storageKey, newScore);
     this.updateDisplay();
     return newScore;
   },
 
   reset() {
-    sessionStorage.setItem(this.storageKey, 0);
+    localStorage.setItem(this.storageKey, 0);
     this.updateDisplay();
   },
 
