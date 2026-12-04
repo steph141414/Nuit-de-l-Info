@@ -282,6 +282,72 @@ footer {
   font-size: 0.9rem;
 }
 
+.group_name {
+  position: relative;
+  display: inline-block;
+  color: red;
+  text-decoration: none;
+}
+
+.group_name:hover,.group_name:focus {
+  color: #0f0; /* vert */
+}
+
+.group_name::before,.group_name::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.group_name:hover::before,.group_name:focus::before {
+  opacity: 1;
+  animation: group_name-1 0.4s infinite linear alternate-reverse;
+}
+.group_name:hover::after,.group_name:focus::after {
+  opacity: 1;
+  animation: group_name-2 0.4s infinite linear alternate-reverse;
+}
+
+.group_name__tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  background: #111;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: normal;
+  white-space: nowrap;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.group_name:hover .group_name__tooltip,.group_name:focus .group_name__tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@keyframes group_name-1 {
+  0%   { clip-path: inset(10% 0 80% 0); transform: translate(-3px, 0); }
+  25%  { clip-path: inset(60% 0 10% 0); transform: translate(3px, 0); }
+  50%  { clip-path: inset(30% 0 50% 0); transform: translate(-2px, 0); }
+  75%  { clip-path: inset(80% 0 5% 0);  transform: translate(2px, 0); }
+  100% { clip-path: inset(45% 0 35% 0); transform: translate(-3px, 0); }
+}
+
+@keyframes group_name-2 {
+  0%   { clip-path: inset(70% 0 10% 0); transform: translate(3px, 0); }
+  25%  { clip-path: inset(15% 0 70% 0); transform: translate(-3px, 0); }
+  50%  { clip-path: inset(50% 0 30% 0); transform: translate(2px, 0); }
+  75%  { clip-path: inset(5% 0 85% 0);  transform: translate(-2px, 0); }
+  100% { clip-path: inset(25% 0 55% 0); transform: translate(3px, 0); }
+}
+
 @media (max-width: 600px) {
   .accueil-musee {
     padding: 22px 20px;
