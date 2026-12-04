@@ -19,7 +19,7 @@ body {
 .pointer {
   position: absolute;
   top: -18px;
-  left: 50%;
+  left: calc(50% + 10px);
   transform: translateX(-50%);
   font-size: 28px;
   color: #ffd166;
