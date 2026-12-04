@@ -1,4 +1,6 @@
-/* RÉINITIALISATION */
+/* =========================================
+   RÉINITIALISATION
+========================================= */
 
 * {
     margin: 0;
@@ -7,7 +9,9 @@
 }
 
 
-/* PAGE */
+/* =========================================
+   PAGE
+========================================= */
 
 body {
     min-height: 100vh;
@@ -18,7 +22,9 @@ body {
 }
 
 
-/* SLIDER */
+/* =========================================
+   SLIDER
+========================================= */
 
 .slider {
     width: 80%;
@@ -32,7 +38,9 @@ body {
 }
 
 
-/* CADRE PRINCIPAL FIXE */
+/* =========================================
+   CADRE PRINCIPAL
+========================================= */
 
 .slide-card {
     width: 100%;
@@ -53,7 +61,9 @@ body {
 }
 
 
-/* TITRE : FONDU */
+/* =========================================
+   TITRE
+========================================= */
 
 .title-frame {
     width: 100%;
@@ -77,17 +87,23 @@ body {
 }
 
 
-/* IMAGE ET CATÉGORIE */
+/* =========================================
+   CONTENEUR IMAGE + CATÉGORIE
+========================================= */
 
 .image-container {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 20px;
+
+    position: relative;
 }
 
 
-/* CADRE CATÉGORIE FIXE */
+/* =========================================
+   CATÉGORIE
+========================================= */
 
 .category-frame {
     width: 220px;
@@ -101,9 +117,6 @@ body {
     border: 2px solid #a77bce;
     border-radius: 12px;
 }
-
-
-/* CATÉGORIE : BALAYAGE */
 
 .category-content {
     position: absolute;
@@ -127,7 +140,9 @@ body {
 }
 
 
-/* CADRE IMAGE FIXE */
+/* =========================================
+   IMAGE
+========================================= */
 
 .image-card {
     width: 780px;
@@ -142,9 +157,6 @@ body {
 
     padding: 15px;
 }
-
-
-/* IMAGE : BALAYAGE HORIZONTAL */
 
 .image-content {
     position: absolute;
@@ -163,7 +175,91 @@ body {
 }
 
 
-/* CADRE TEXTE FIXE */
+/* =========================================
+   WIDGET DU DERNIER CASINO
+========================================= */
+
+.archive-widget {
+    display: none;
+
+    position: absolute;
+
+    /* À droite de l'image, sans modifier sa position */
+    left: calc(100% + 15px);
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 190px;
+    min-height: 250px;
+
+    padding: 20px 15px;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    text-align: center;
+
+    color: white;
+    background-color: #321653;
+
+    border: 2px solid #a77bce;
+    border-radius: 15px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+
+    z-index: 10;
+}
+
+.archive-icon {
+    font-size: 38px;
+}
+
+.archive-widget h2 {
+    color: white;
+    font-size: 19px;
+    text-align: center;
+}
+
+.archive-widget p {
+    color: #e4c9ff;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.archive-widget a {
+    display: inline-block;
+
+    padding: 10px 12px;
+
+    color: white;
+    background-color: #583580;
+
+    border: 1px solid #a77bce;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.archive-widget a:hover {
+    color: white;
+    background-color: #8055aa;
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   CADRE TEXTE
+========================================= */
 
 .text-card {
     width: 80%;
@@ -182,7 +278,9 @@ body {
 }
 
 
-/* TEXTES : FONDU */
+/* =========================================
+   CONTENU DES TEXTES
+========================================= */
 
 .text-content {
     grid-area: 1 / 1;
@@ -193,12 +291,19 @@ body {
     align-items: center;
     gap: 15px;
 
+    position: relative;
+    z-index: 0;
+
     opacity: 0;
+    pointer-events: none;
+
     transition: opacity 0.5s ease;
 }
 
 
-/* TITRES ET PARAGRAPHES */
+/* =========================================
+   TITRES ET PARAGRAPHES
+========================================= */
 
 .slide_h2 {
     color: white;
@@ -217,7 +322,53 @@ body {
 }
 
 
-/* NAVIGATION */
+/* =========================================
+   LIENS DES TEXTES
+========================================= */
+
+.text-content a {
+    display: inline-block;
+
+    position: relative;
+    z-index: 20;
+
+    color: #e4c9ff;
+    font-size: 18px;
+    font-weight: bold;
+
+    text-align: center;
+    text-decoration: underline;
+
+    cursor: pointer;
+
+    pointer-events: auto;
+
+    transition: color 0.3s, transform 0.3s;
+}
+
+.text-content a:hover {
+    color: white;
+    transform: scale(1.03);
+}
+
+
+/* =========================================
+   SOURCES
+========================================= */
+
+.slide_source {
+    width: 100%;
+
+    color: #d8c5e8;
+    font-size: 14px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
 
 .navigation {
     width: 100%;
@@ -242,7 +393,9 @@ body {
 }
 
 
-/* BOUTONS */
+/* =========================================
+   BOUTONS
+========================================= */
 
 .nav-button {
     display: inline-block;
@@ -274,7 +427,9 @@ body {
 }
 
 
-/* MASQUER LES BOUTONS DE NAVIGATION */
+/* =========================================
+   MASQUER LES BOUTONS INACTIFS
+========================================= */
 
 .previous,
 .next {
@@ -282,7 +437,9 @@ body {
 }
 
 
-/* AFFICHAGE DU CONTENU SÉLECTIONNÉ */
+/* =========================================
+   AFFICHAGE DES TITRES ET TEXTES
+========================================= */
 
 #slide1:checked ~ .slide-card :is(.title1, .text1),
 #slide2:checked ~ .slide-card :is(.title2, .text2),
@@ -311,7 +468,41 @@ body {
 }
 
 
-/* BALAYAGE DES IMAGES ET CATÉGORIES */
+/* =========================================
+   AFFICHAGE DES TEXTES ACTIFS
+========================================= */
+
+#slide1:checked ~ .slide-card .text1,
+#slide2:checked ~ .slide-card .text2,
+#slide3:checked ~ .slide-card .text3,
+#slide4:checked ~ .slide-card .text4,
+#slide5:checked ~ .slide-card .text5,
+#slide6:checked ~ .slide-card .text6,
+#slide7:checked ~ .slide-card .text7,
+#slide8:checked ~ .slide-card .text8,
+#slide9:checked ~ .slide-card .text9,
+#slide10:checked ~ .slide-card .text10,
+#slide11:checked ~ .slide-card .text11,
+#slide12:checked ~ .slide-card .text12,
+#slide13:checked ~ .slide-card .text13,
+#slide14:checked ~ .slide-card .text14,
+#slide15:checked ~ .slide-card .text15,
+#slide16:checked ~ .slide-card .text16,
+#slide17:checked ~ .slide-card .text17,
+#slide18:checked ~ .slide-card .text18,
+#slide19:checked ~ .slide-card .text19,
+#slide20:checked ~ .slide-card .text20,
+#slide21:checked ~ .slide-card .text21,
+#slide22:checked ~ .slide-card .text22,
+#slide23:checked ~ .slide-card .text23 {
+    z-index: 10;
+    pointer-events: auto;
+}
+
+
+/* =========================================
+   BALAYAGE DES IMAGES ET CATÉGORIES
+========================================= */
 
 #slide1:checked ~ .slide-card :is(.image1, .category1),
 #slide2:checked ~ .slide-card :is(.image2, .category2),
@@ -341,7 +532,18 @@ body {
 }
 
 
-/* BOUTONS PRÉCÉDENTS */
+/* =========================================
+   AFFICHAGE DU WIDGET DU CASINO
+========================================= */
+
+#slide8:checked ~ .slide-card .archive-widget {
+    display: flex;
+}
+
+
+/* =========================================
+   BOUTONS PRÉCÉDENTS
+========================================= */
 
 #slide2:checked ~ .navigation .previous2,
 #slide3:checked ~ .navigation .previous3,
@@ -369,7 +571,9 @@ body {
 }
 
 
-/* BOUTONS SUIVANTS */
+/* =========================================
+   BOUTONS SUIVANTS
+========================================= */
 
 #slide1:checked ~ .navigation .next1,
 #slide2:checked ~ .navigation .next2,
