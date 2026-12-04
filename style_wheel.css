@@ -44,7 +44,7 @@ body {
   left: 50%;
   height: 50%;
   transform-origin: bottom center;
-  font-size: 12px;
+  font-size: 24px;
   font-weight: bold;
   padding-top: 8px;
   box-sizing: border-box;
@@ -146,15 +146,57 @@ button.secondary {
   font-size: 18px;
 }
 
+/* Bouton collé sur le bord droit */
 .shop-btn {
-  margin-left: 16px;
-  padding: 6px 14px;
-  font-size: 16px;
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 10px 0 0 10px;
+  padding: 14px 16px;
+  z-index: 900;
+  box-shadow: -3px 0 10px rgba(0, 0, 0, 0.4);
 }
 
-.shop-box {
-  max-width: 460px;
-  width: 90%;
+.shop-drawer {
+  position: fixed;
+  top: 0;
+  right: -360px; /* Caché à droite */
+  width: 320px;
+  height: 100vh;
+  background: #1b4332;
+  border-left: 3px solid #ffd166;
+  padding: 24px;
+  box-sizing: border-box;
+  z-index: 1000;
+  transition: right 0.35s ease; /* Animation de glissement */
+  box-shadow: -8px 0 25px rgba(0, 0, 0, 0.7);
+  overflow-y: auto;
+}
+
+.shop-drawer.open {
+  right: 0;
+}
+
+.shop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 209, 102, 0.3);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.shop-header h2 {
+  margin: 0;
+  color: #ffd166;
+}
+
+.close-drawer-btn {
+  background: transparent;
+  color: #ffd166;
+  font-size: 20px;
+  padding: 4px 8px;
 }
 
 .shop-items {

@@ -32,8 +32,8 @@ function buildWheel() {
   wheel.style.background = `conic-gradient(${gradientParts.join(", ")})`;
 }
 
-spinBtn.addEventListener("click", () => {
-    playSound("spin");
+function spinWheel() {
+    if (spinBtn.disabled) return;    playSound("spin");
     spinBtn.disabled = true;
     resultText.textContent = "Les jeux sont faits...";
 
@@ -76,6 +76,20 @@ setTimeout(() => {
     resultText.textContent = "Numéro gagnant : " + winningNumber + " (" + colorName + ") — " + messageGain;
     spinBtn.disabled = false;
   }, 2750);
+};
+spinBtn.addEventListener("click", spinWheel);
+
+document.addEventListener("keydown", (event) => {
+  if (event.code === "Space") {
+    const isModalOpen =
+      (soundModal && soundModal.style.display !== "none") ||
+      ((shopDrawer && shopDrawer.classList.contains("open")));
+
+    if (isModalOpen) return;
+
+    event.preventDefault();
+    spinWheel();
+  }
 });
 
 function launchConfetti(num_confetti) {
@@ -160,7 +174,7 @@ if (toggleSoundBtn) {
 }
 
 /* ------------------------- Partie Shop & Thèmes ------------------------------- */
-const shopModal = document.getElementById("shop-modal");
+const shopDrawer = document.getElementById("shop-drawer");
 const openShopBtn = document.getElementById("open-shop-btn");
 const closeShopBtn = document.getElementById("close-shop-btn");
 const themeButtons = document.querySelectorAll(".buy-btn");
@@ -243,8 +257,13 @@ function updateThemeState() {
   });
 }
 
-if (openShopBtn) openShopBtn.addEventListener("click", () => shopModal.style.display = "flex");
-if (closeShopBtn) closeShopBtn.addEventListener("click", () => shopModal.style.display = "none");
+if (openShopBtn) {
+  openShopBtn.addEventListener("click", () => shopDrawer.classList.add("open"));
+}
+
+if (closeShopBtn) {
+  closeShopBtn.addEventListener("click", () => shopDrawer.classList.remove("open"));
+}
 
 themeButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
