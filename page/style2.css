@@ -25,7 +25,6 @@ body {
     margin-top: 20px;
     transform: scale(1.3);
     transform-origin: top center;
-    overflow: hidden;
 }
 
 .slider input {
@@ -33,26 +32,7 @@ body {
 }
 
 
-/* CONTENEUR DES SLIDES */
-
-.slides {
-    display: flex;
-    width: 100%;
-    transition: transform 0.7s ease-in-out;
-}
-
-
-/* SLIDES INDIVIDUELLES */
-
-.slide {
-    flex: 0 0 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-
-/* CADRE PRINCIPAL */
+/* CADRE PRINCIPAL FIXE */
 
 .slide-card {
     width: 100%;
@@ -72,14 +52,32 @@ body {
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
-.slide-card h1 {
+
+/* TITRE : FONDU */
+
+.title-frame {
+    width: 100%;
+    min-height: 45px;
+
+    position: relative;
+
+    display: grid;
+    place-items: center;
+}
+
+.title-content {
+    grid-area: 1 / 1;
+    width: 100%;
+
     color: white;
     text-align: center;
-    font-size: 28px;
+
+    opacity: 0;
+    transition: opacity 0.5s ease;
 }
 
 
-/* CONTENEUR IMAGE + CATÉGORIE */
+/* IMAGE ET CATÉGORIE */
 
 .image-container {
     display: flex;
@@ -89,64 +87,118 @@ body {
 }
 
 
-/* CATÉGORIE */
+/* CADRE CATÉGORIE FIXE */
 
-.category {
-    color: #e4c9ff;
+.category-frame {
+    width: 220px;
+    height: 455px;
+    flex: 0 0 220px;
+
+    position: relative;
+    overflow: hidden;
+
     background-color: #24113d;
-
     border: 2px solid #a77bce;
     border-radius: 12px;
+}
 
-    padding: 12px 20px;
 
+/* CATÉGORIE : BALAYAGE */
+
+.category-content {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    color: #e4c9ff;
     font-size: 16px;
     font-weight: bold;
     letter-spacing: 2px;
     text-align: center;
 
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.7s ease-in-out;
 }
 
 
-/* CADRE IMAGE */
+/* CADRE IMAGE FIXE */
 
 .image-card {
     width: 780px;
     height: 455px;
+
+    position: relative;
+    overflow: hidden;
 
     background-color: #321653;
     border: 2px solid #8055aa;
     border-radius: 15px;
 
     padding: 15px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 
-/* CADRE TEXTE */
+/* IMAGE : BALAYAGE HORIZONTAL */
+
+.image-content {
+    position: absolute;
+    z-index: 1;
+
+    top: 15px;
+    left: 15px;
+
+    width: calc(100% - 30px);
+    height: calc(100% - 30px);
+
+    object-fit: contain;
+
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.7s ease-in-out;
+}
+
+
+/* CADRE TEXTE FIXE */
 
 .text-card {
-    width: fit-content;
-    max-width: 80%;
+    width: 80%;
+    min-height: 170px;
+
+    padding: 20px 30px;
+
+    position: relative;
+
+    display: grid;
+    place-items: center;
 
     background-color: #442568;
     border: 2px solid #8055aa;
     border-radius: 15px;
+}
 
-    padding: 20px 30px;
+
+/* TEXTES : FONDU */
+
+.text-content {
+    grid-area: 1 / 1;
+    width: 100%;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 15px;
+
+    opacity: 0;
+    transition: opacity 0.5s ease;
 }
 
 
-/* TITRE */
+/* TITRES ET PARAGRAPHES */
 
 .slide_h2 {
     color: white;
@@ -154,14 +206,12 @@ body {
     margin: 5px 0;
 }
 
-
-/* DESCRIPTION */
-
 .slide_p {
     width: 100%;
-    color: #eee;
 
+    color: #eee;
     text-align: center;
+
     line-height: 1.6;
     font-size: 18px;
 }
@@ -170,13 +220,25 @@ body {
 /* NAVIGATION */
 
 .navigation {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
     width: 100%;
     margin-top: 25px;
     padding: 0 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.previous-buttons,
+.next-buttons {
+    min-width: 220px;
+
+    display: flex;
+    align-items: center;
+}
+
+.next-buttons {
+    justify-content: flex-end;
 }
 
 
@@ -207,104 +269,129 @@ body {
     transform: scale(1.05);
 }
 
-
-/* BOUTON ACCUEIL */
-
 .home {
     background-color: #321653;
 }
 
 
-/* DÉPLACEMENT DES SLIDES */
+/* MASQUER LES BOUTONS DE NAVIGATION */
 
-#slide1:checked ~ .slides {
-    transform: translateX(0);
+.previous,
+.next {
+    display: none;
 }
 
-#slide2:checked ~ .slides {
-    transform: translateX(-100%);
+
+/* AFFICHAGE DU CONTENU SÉLECTIONNÉ */
+
+#slide1:checked ~ .slide-card :is(.title1, .text1),
+#slide2:checked ~ .slide-card :is(.title2, .text2),
+#slide3:checked ~ .slide-card :is(.title3, .text3),
+#slide4:checked ~ .slide-card :is(.title4, .text4),
+#slide5:checked ~ .slide-card :is(.title5, .text5),
+#slide6:checked ~ .slide-card :is(.title6, .text6),
+#slide7:checked ~ .slide-card :is(.title7, .text7),
+#slide8:checked ~ .slide-card :is(.title8, .text8),
+#slide9:checked ~ .slide-card :is(.title9, .text9),
+#slide10:checked ~ .slide-card :is(.title10, .text10),
+#slide11:checked ~ .slide-card :is(.title11, .text11),
+#slide12:checked ~ .slide-card :is(.title12, .text12),
+#slide13:checked ~ .slide-card :is(.title13, .text13),
+#slide14:checked ~ .slide-card :is(.title14, .text14),
+#slide15:checked ~ .slide-card :is(.title15, .text15),
+#slide16:checked ~ .slide-card :is(.title16, .text16),
+#slide17:checked ~ .slide-card :is(.title17, .text17),
+#slide18:checked ~ .slide-card :is(.title18, .text18),
+#slide19:checked ~ .slide-card :is(.title19, .text19),
+#slide20:checked ~ .slide-card :is(.title20, .text20),
+#slide21:checked ~ .slide-card :is(.title21, .text21),
+#slide22:checked ~ .slide-card :is(.title22, .text22),
+#slide23:checked ~ .slide-card :is(.title23, .text23) {
+    opacity: 1;
 }
 
-#slide3:checked ~ .slides {
-    transform: translateX(-200%);
+
+/* BALAYAGE DES IMAGES ET CATÉGORIES */
+
+#slide1:checked ~ .slide-card :is(.image1, .category1),
+#slide2:checked ~ .slide-card :is(.image2, .category2),
+#slide3:checked ~ .slide-card :is(.image3, .category3),
+#slide4:checked ~ .slide-card :is(.image4, .category4),
+#slide5:checked ~ .slide-card :is(.image5, .category5),
+#slide6:checked ~ .slide-card :is(.image6, .category6),
+#slide7:checked ~ .slide-card :is(.image7, .category7),
+#slide8:checked ~ .slide-card :is(.image8, .category8),
+#slide9:checked ~ .slide-card :is(.image9, .category9),
+#slide10:checked ~ .slide-card :is(.image10, .category10),
+#slide11:checked ~ .slide-card :is(.image11, .category11),
+#slide12:checked ~ .slide-card :is(.image12, .category12),
+#slide13:checked ~ .slide-card :is(.image13, .category13),
+#slide14:checked ~ .slide-card :is(.image14, .category14),
+#slide15:checked ~ .slide-card :is(.image15, .category15),
+#slide16:checked ~ .slide-card :is(.image16, .category16),
+#slide17:checked ~ .slide-card :is(.image17, .category17),
+#slide18:checked ~ .slide-card :is(.image18, .category18),
+#slide19:checked ~ .slide-card :is(.image19, .category19),
+#slide20:checked ~ .slide-card :is(.image20, .category20),
+#slide21:checked ~ .slide-card :is(.image21, .category21),
+#slide22:checked ~ .slide-card :is(.image22, .category22),
+#slide23:checked ~ .slide-card :is(.image23, .category23) {
+    z-index: 2;
+    clip-path: inset(0 0 0 0);
 }
 
-#slide4:checked ~ .slides {
-    transform: translateX(-300%);
+
+/* BOUTONS PRÉCÉDENTS */
+
+#slide2:checked ~ .navigation .previous2,
+#slide3:checked ~ .navigation .previous3,
+#slide4:checked ~ .navigation .previous4,
+#slide5:checked ~ .navigation .previous5,
+#slide6:checked ~ .navigation .previous6,
+#slide7:checked ~ .navigation .previous7,
+#slide8:checked ~ .navigation .previous8,
+#slide9:checked ~ .navigation .previous9,
+#slide10:checked ~ .navigation .previous10,
+#slide11:checked ~ .navigation .previous11,
+#slide12:checked ~ .navigation .previous12,
+#slide13:checked ~ .navigation .previous13,
+#slide14:checked ~ .navigation .previous14,
+#slide15:checked ~ .navigation .previous15,
+#slide16:checked ~ .navigation .previous16,
+#slide17:checked ~ .navigation .previous17,
+#slide18:checked ~ .navigation .previous18,
+#slide19:checked ~ .navigation .previous19,
+#slide20:checked ~ .navigation .previous20,
+#slide21:checked ~ .navigation .previous21,
+#slide22:checked ~ .navigation .previous22,
+#slide23:checked ~ .navigation .previous23 {
+    display: inline-block;
 }
 
-#slide5:checked ~ .slides {
-    transform: translateX(-400%);
-}
 
-#slide6:checked ~ .slides {
-    transform: translateX(-500%);
-}
+/* BOUTONS SUIVANTS */
 
-#slide7:checked ~ .slides {
-    transform: translateX(-600%);
-}
-
-#slide8:checked ~ .slides {
-    transform: translateX(-700%);
-}
-
-#slide9:checked ~ .slides {
-    transform: translateX(-800%);
-}
-
-#slide10:checked ~ .slides {
-    transform: translateX(-900%);
-}
-
-#slide11:checked ~ .slides {
-    transform: translateX(-1000%);
-}
-
-#slide12:checked ~ .slides {
-    transform: translateX(-1100%);
-}
-
-#slide13:checked ~ .slides {
-    transform: translateX(-1200%);
-}
-
-#slide14:checked ~ .slides {
-    transform: translateX(-1300%);
-}
-
-#slide15:checked ~ .slides {
-    transform: translateX(-1400%);
-}
-
-#slide16:checked ~ .slides {
-    transform: translateX(-1500%);
-}
-
-#slide17:checked ~ .slides {
-    transform: translateX(-1600%);
-}
-
-#slide18:checked ~ .slides {
-    transform: translateX(-1700%);
-}
-
-#slide19:checked ~ .slides {
-    transform: translateX(-1800%);
-}
-
-#slide20:checked ~ .slides {
-    transform: translateX(-1900%);
-}
-
-#slide21:checked ~ .slides {
-    transform: translateX(-2000%);
-}
-
-#slide22:checked ~ .slides {
-    transform: translateX(-2100%);
-}
-
-#slide23:checked ~ .slides {
-    transform: translateX(-2200%);
+#slide1:checked ~ .navigation .next1,
+#slide2:checked ~ .navigation .next2,
+#slide3:checked ~ .navigation .next3,
+#slide4:checked ~ .navigation .next4,
+#slide5:checked ~ .navigation .next5,
+#slide6:checked ~ .navigation .next6,
+#slide7:checked ~ .navigation .next7,
+#slide8:checked ~ .navigation .next8,
+#slide9:checked ~ .navigation .next9,
+#slide10:checked ~ .navigation .next10,
+#slide11:checked ~ .navigation .next11,
+#slide12:checked ~ .navigation .next12,
+#slide13:checked ~ .navigation .next13,
+#slide14:checked ~ .navigation .next14,
+#slide15:checked ~ .navigation .next15,
+#slide16:checked ~ .navigation .next16,
+#slide17:checked ~ .navigation .next17,
+#slide18:checked ~ .navigation .next18,
+#slide19:checked ~ .navigation .next19,
+#slide20:checked ~ .navigation .next20,
+#slide21:checked ~ .navigation .next21,
+#slide22:checked ~ .navigation .next22 {
+    display: inline-block;
 }
