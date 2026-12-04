@@ -638,3 +638,13 @@ body {
     opacity: 0;
   }
 }
+/* /* ----- transitions plus naturelles entre les slides ----- */
+.title-content,.text-content{transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1);transform:translateY(6px)}
+#slide1:checked ~ .slide-card :is(.title1,.text1),#slide2:checked ~ .slide-card :is(.title2,.text2),#slide3:checked ~ .slide-card :is(.title3,.text3),
+#slide4:checked ~ .slide-card :is(.title4,.text4),#slide5:checked ~ .slide-card :is(.title5,.text5),#slide6:checked ~ .slide-card :is(.title6,.text6),
+#slide7:checked ~ .slide-card :is(.title7,.text7),#slide8:checked ~ .slide-card :is(.title8,.text8),#slide9:checked ~ .slide-card :is(.title9,.text9),
+#slide10:checked ~ .slide-card :is(.title10,.text10),#slide11:checked ~ .slide-card :is(.title11,.text11),#slide12:checked ~ .slide-card :is(.title12,.text12),
+#slide13:checked ~ .slide-card :is(.title13,.text13),#slide14:checked ~ .slide-card :is(.title14,.text14),#slide15:checked ~ .slide-card :is(.title15,.text15),
+#slide16:checked ~ .slide-card :is(.title16,.text16),#slide17:checked ~ .slide-card :is(.title17,.text17),#slide18:checked ~ .slide-card :is(.title18,.text18){transform:none}
+.image-content,.category-content{transition:clip-path .8s cubic-bezier(.65,0,.35,1)}
+.nav-button{transition:background-color .3s,transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .3s}

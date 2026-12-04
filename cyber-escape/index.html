@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Escape Challenge – Opération Mémoire 2046</title>
+<link rel="stylesheet" href="style.css">
+<script src="../transitions.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="top">
+  <div class="brand-wrap"><a class="back-museum" href="../index.html" title="Retour au musée">◂ Musée</a><div class="brand">MUSÉE <span>2046</span> · <em>Cyber Escape Challenge</em></div></div>
+  <div class="progress" aria-label="Progression">
+    <span>Mémoire restaurée</span>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <span id="progress-txt">0/3</span>
+  </div>
+</header>
+
+
+<main id="main">
+
+  <!-- ================= INTRO ================= -->
+  <section id="view-intro" class="view active" aria-labelledby="t-intro">
+    <div class="glitch-box">
+      <p class="tag">⚠ ALERTE SYSTÈME · 03/12/2026 · 23:59</p>
+      <h1 id="t-intro" class="glitch" data-text="OPÉRATION MÉMOIRE 2046">OPÉRATION MÉMOIRE 2046</h1>
+      <div class="terminal" id="intro-term" aria-live="polite"></div>
+      <button class="btn primary" id="btn-start">Entrer dans le musée ▸</button>
+    </div>
+  </section>
+
+  <!-- ================= HUB ================= -->
+  <section id="view-hub" class="view" aria-labelledby="t-hub">
+    <h2 id="t-hub">Plan du musée</h2>
+    <p class="lead">Trois salles ont été chiffrées par l'IA corrompue <strong>MNEMOSYNE-X</strong>. Récupère un fragment de code dans chacune pour ouvrir le Coffre des Archives.</p>
+    <div class="rooms">
+      <button class="room" data-room="tech">
+        <span class="room-ico" aria-hidden="true">🖥️</span>
+        <span class="room-name">Salle 1 · Avancées technologiques</span>
+        <span class="room-cat">Web Security</span>
+        <span class="room-state" id="state-tech">🔒 Verrouillée</span>
+      </button>
+      <button class="room" data-room="med">
+        <span class="room-ico" aria-hidden="true">🧬</span>
+        <span class="room-name">Salle 2 · Médecine</span>
+        <span class="room-cat">Cryptography</span>
+        <span class="room-state" id="state-med">🔒 Verrouillée</span>
+      </button>
+      <button class="room" data-room="art">
+        <span class="room-ico" aria-hidden="true">🎨</span>
+        <span class="room-name">Salle 3 · Art & divertissement</span>
+        <span class="room-cat">Digital Forensics</span>
+        <span class="room-state" id="state-art">🔒 Verrouillée</span>
+      </button>
+      <button class="room vault" data-room="vault" id="room-vault" disabled>
+        <span class="room-ico" aria-hidden="true">🔐</span>
+        <span class="room-name">Coffre des Archives</span>
+        <span class="room-cat">Flag final</span>
+        <span class="room-state" id="state-vault">Nécessite 3 fragments</span>
+      </button>
+    </div>
+    <div class="fragments" aria-live="polite">
+      Fragments : <code id="frag-list">[ ??? ] [ ??? ] [ ??? ]</code>
+    </div>
+    <button class="btn ghost small" id="btn-reset">Réinitialiser la partie</button>
+  </section>
+
+  <!-- ================= SALLE 1 : TECH / WEB ================= -->
+  <section id="view-tech" class="view" aria-labelledby="t-tech">
+    <button class="btn ghost small back">◂ Plan du musée</button>
+    <h2 id="t-tech">🖥️ Salle 1 · Avancées technologiques</h2>
+    <article class="exhibit">
+      <div class="cartel">
+        <h3>Q-Home 1 · Premier ordinateur quantique domestique</h3>
+        <p class="year">2038 · Lyon, France</p>
+        <p>Refroidi à température ambiante grâce aux qubits topologiques, le Q-Home 1 a fait entrer le calcul quantique dans les foyers. Il a permis de modéliser en quelques minutes des molécules qui demandaient des mois aux supercalculateurs de 2026.</p>
+      </div>
+      <div class="qubit" aria-hidden="true"><span></span><span></span><span></span></div>
+    </article>
+
+    <div class="mission">
+      <h3>Mission</h3>
+      <p>Le terminal de contrôle de la salle a été verrouillé. Seul le <strong>conservateur</strong> peut y accéder. Trouve un moyen de te faire reconnaître comme tel.</p>
+      <!-- TODO dev : retirer avant prod !! L'accès conservateur est géré via le cookie "role" (valeurs : visiteur | conservateur) -->
+      <div class="terminal" id="tech-term" aria-live="polite"></div>
+      <button class="btn" id="btn-tech-access">Demander l'accès au terminal</button>
+    </div>
+
+    <form class="answer" data-room="tech">
+      <label for="in-tech">Fragment n°1</label>
+      <input id="in-tech" autocomplete="off" placeholder="Entre le fragment récupéré">
+      <button class="btn primary">Valider</button>
+      <p class="feedback" role="status"></p>
+    </form>
+    <details class="hint"><summary>Indice (après 2 échecs)</summary><p>Les développeurs du futur oublient encore leurs notes… Regarde ce que la page ne montre pas (Ctrl+U / F12).</p></details>
+  </section>
+
+  <!-- ================= SALLE 2 : MÉDECINE / CRYPTO ================= -->
+  <section id="view-med" class="view" aria-labelledby="t-med">
+    <button class="btn ghost small back">◂ Plan du musée</button>
+    <h2 id="t-med">🧬 Salle 2 · Médecine</h2>
+    <article class="exhibit">
+      <div class="cartel">
+        <h3>OmniVax · Le vaccin universel</h3>
+        <p class="year">2034 · Consortium international</p>
+        <p>Premier vaccin à ARNm ciblant les régions conservées de tous les virus grippaux et coronavirus connus. Sa formule fut archivée selon le protocole de stockage biologique de l'époque : <strong>l'information codée directement dans l'ADN</strong>.</p>
+        <p class="note">Protocole d'archivage ADN-2030 : <code>A = 00 · C = 01 · G = 10 · T = 11</code> · 4 nucléotides = 1 octet ASCII</p>
+      </div>
+      <div class="helix" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </article>
+
+    <div class="mission">
+      <h3>Mission</h3>
+      <p>MNEMOSYNE-X a remplacé le nom du vaccin par sa séquence brute. Décode le brin récupéré dans le coffre réfrigéré :</p>
+      <pre class="dna" aria-label="Séquence ADN">CCCG CAAC CAAT CAAT CAGC CATG</pre>
+    </div>
+
+    <form class="answer" data-room="med">
+      <label for="in-med">Fragment n°2</label>
+      <input id="in-med" autocomplete="off" placeholder="Mot décodé">
+      <button class="btn primary">Valider</button>
+      <p class="feedback" role="status"></p>
+    </form>
+    <details class="hint"><summary>Indice (après 2 échecs)</summary><p>La vie s'écrit en 4 lettres, l'informatique en 2. <code>CCCG</code> → <code>01 01 01 10</code> → 0x56 → ?</p></details>
+  </section>
+
+  <!-- ================= SALLE 3 : ART / FORENSICS ================= -->
+  <section id="view-art" class="view" aria-labelledby="t-art">
+    <button class="btn ghost small back">◂ Plan du musée</button>
+    <h2 id="t-art">🎨 Salle 3 · Art & divertissement</h2>
+    <article class="exhibit">
+      <div class="cartel">
+        <h3>« Résonance » · Première œuvre co-signée humain–IA</h3>
+        <p class="year">2041 · Collectif Aurora & IA Muse</p>
+        <p>Peinte à quatre mains — deux humaines, deux algorithmiques — cette toile est devenue le symbole d'une création partagée. Une rumeur dit que l'artiste y a laissé un message que seuls les plus curieux trouveront.</p>
+      </div>
+      <figure class="artwork">
+        <img id="art-img" src="assets/oeuvre_2041.jpg" alt="Œuvre abstraite « Résonance » : cercles et triangles néon sur un dégradé violet-bleu, traversés par une onde cyan.">
+        <figcaption><a class="btn small" href="assets/oeuvre_2041.jpg" download>⤓ Télécharger l'œuvre (haute définition)</a></figcaption>
+      </figure>
+    </article>
+
+    <div class="mission">
+      <h3>Mission</h3>
+      <p>« L'artiste a signé son œuvre… mais pas là où on regarde. » Analyse le fichier original pour retrouver le fragment caché.</p>
+    </div>
+
+    <form class="answer" data-room="art">
+      <label for="in-art">Fragment n°3</label>
+      <input id="in-art" autocomplete="off" placeholder="Fragment décodé">
+      <button class="btn primary">Valider</button>
+      <p class="feedback" role="status"></p>
+    </form>
+    <details class="hint"><summary>Indice (après 2 échecs)</summary><p>Une image vaut mille mots, et parfois quelques octets de plus. Pense aux <strong>métadonnées</strong> (exiftool, lecteur EXIF en ligne)… et aux chaînes qui finissent par <code>=</code>.</p></details>
+  </section>
+
+  <!-- ================= COFFRE ================= -->
+  <section id="view-vault" class="view" aria-labelledby="t-vault">
+    <button class="btn ghost small back">◂ Plan du musée</button>
+    <h2 id="t-vault">🔐 Coffre des Archives</h2>
+    <div class="vault-door" id="vault-door" aria-hidden="true"><div class="wheel"></div></div>
+    <p class="lead">Assemble les trois fragments dans l'ordre des salles, au format <code>NDI{FRAGMENT1-FRAGMENT2-FRAGMENT3}</code>.</p>
+    <form class="answer" data-room="vault">
+      <label for="in-vault">Flag final</label>
+      <input id="in-vault" autocomplete="off" placeholder="NDI{...}">
+      <button class="btn primary">Ouvrir le coffre</button>
+      <p class="feedback" role="status"></p>
+    </form>
+  </section>
+
+  <!-- ================= VICTOIRE ================= -->
+  <section id="view-win" class="view" aria-labelledby="t-win">
+    <h2 id="t-win" class="win-title">MÉMOIRE RESTAURÉE</h2>
+    <div class="terminal" id="win-term" aria-live="polite"></div>
+    <div class="secret-room">
+      <h3>🗝️ Salle secrète débloquée : « Les Gardiens du Futur »</h3>
+      <p>Tu viens de rejoindre la liste des Nuitudiants qui ont protégé la mémoire de l'Humanité. Les inventions de 2046 ne sont pas tombées du ciel : elles ont été <strong>construites, sécurisées et transmises</strong> par des gens comme toi.</p>
+      <p class="time">Temps de mission : <strong id="win-time">—</strong></p>
+    </div>
+    <button class="btn" id="btn-back-hub">Revoir le plan du musée</button>
+    <a class="btn primary" href="../index.html">Retourner au musée des Exploits ▸</a>
+  </section>
+
+</main>
+
+<footer class="foot"><a href="../index.html">◂ Retour au musée « Les Exploits de Demain »</a><br>Nuit de l'Info 2026 · Défi « Cyber Escape Challenge » · AMAN Technologies × SupNum</footer>
+<script src="script.js"></script>
+</body>
+</html>
