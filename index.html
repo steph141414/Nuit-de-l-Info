@@ -3,112 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Musée & Fresque Jump</title>
+    <title>Les Exploits de Demain — Musée (2026–2046)</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <button id="play-game-btn" title="Jouer à Fresque Jump">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tux.png" alt="Tux">
-    </button>
 
-    <div class="fresque">
-        <div class="etape">
-            <div class="entete-annee">
-                <span class="annee">2006</span>
-            </div>
-            <div class="contenu">
-                <h3><a href="pages/page06-11.html" class="lien-bloc">Titre</a></h3>
-                <p>Tout le contenu de 2006 est affiché ici directement.</p>
-            </div>
-        </div>
-        <div class="etape">
-            <div class="entete-annee">
-                <span class="annee">2011</span>
-            </div>
-            <div class="contenu">
-                <h3><a href="pages/page11-16.html" class="lien-bloc">Titre</a></h3>
-                <p>Tout le contenu de 2011 est affiché ici directement.</p>
-            </div>
-        </div>
-        <div class="etape">
-            <div class="entete-annee">
-                <span class="annee">2016</span>
-            </div>
-            <div class="contenu">
-            <h3><a href="pages/page16-21.html" class="lien-bloc">Titre pour 2016</a></h3>
-            <p>Tout le contenu de 2016 est affiché ici directement.</p>
-            </div>
-        </div>
-        <div class="etape">
-            <div class="entete-annee">
-                <span class="annee">2021</span>
-            </div>
-            <div class="contenu">
-            <h3><a href="pages/page21-26.html" class="lien-bloc">Titre pour 2021</a></h3>
-            <p>Tout le contenu de 2021 est affiché ici directement.</p>
-            </div>
-        </div>
-        <div class="etape">
-            <div class="entete-annee">
-                <span class="annee">2026</span>
-            </div>
-            <div class="contenu">
-            <h3><a href="pages/page26-31.html" class="lien-bloc">Titre pour 2026</a></h3>
-            <p>Tout le contenu de 2026 est affiché ici directement.</p>
-            </div>
-        </div>
-        <div class="etape">
-            <div class="entete-annee">
-                <span class="annee">2031</span>
-            </div>
-            <div class="contenu">
-            <h3><a href="pages/page31-36.html" class="lien-bloc">Titre pour 2031</a></h3>
-            <p>Tout le contenu de 2031 est affiché ici directement.</p>
-            </div>
-        </div>
-        <div class="etape">
-            <div class="entete-annee">
-                <span class="annee">2036</span>
-            </div>
-            <div class="contenu">
-            <h3><a href="pages/page36-41.html" class="lien-bloc">Titre pour 2036</a></h3>
-            <p>Tout le contenu de 2036 est affiché ici directement.</p>
-            </div>
-        </div>
-        <div class="etape">
-            <div class="entete-annee">
-                <span class="annee">2041</span>
-            </div>
-            <div class="contenu">
-            <h3><a href="pages/page41-46.html" class="lien-bloc">Titre pour 2041</a></h3>
-            <p>Tout le contenu de 2041 est affiché ici directement.</p>
-            </div>
-        </div>
-    </div>
+    <header class="header-apple">
+        <nav class="header-inner">
+            <a href="#accueil" class="header-lien">Accueil</a>
+            <a href="#frise" class="header-lien">Aller à la frise</a>
+        </nav>
+    </header>
 
-    <div id="game-overlay" class="hidden">
-        <div id="game-container">
-            <canvas id="gameCanvas" width="400" height="600"></canvas>
-            <div id="ui-layer">
-                <div id="start-screen">
-                    <h1>Fresque Jump</h1>
-                    <button id="start-btn">Jouer</button>
-                    <button class="exit-btn">Quitter le jeu</button>
+    <main>
+        <section id="accueil" class="accueil-musee">
+            <span class="badge-voyage">Retour de 2046</span>
+            <h1>Les Exploits de Demain</h1>
+            <p class="accroche">Le musée des réussites de l'Humanité, de 2026 à 2046</p>
+
+            <p>
+                Tout a commencé par une simple requête tapée au hasard dans le prompt d'une obscure intelligence artificielle. En un battement de cils, j'ai été projeté vingt ans plus loin, en <strong>2046</strong> : malgré des épreuves parfois terribles, j'y ai découvert une humanité capable de se développer avec intelligence, audace et solidarité.
+            </p>
+
+            <p>
+                De retour en <strong>2026</strong>, mes souvenirs de ce futur commencent déjà à s'effacer. Avant qu'ils ne disparaissent, j'ai rassemblé ici ce que j'ai pu retenir des innovations qui façonneront les vingt prochaines années (2026–2046).
+            </p>
+
+            <p>
+                Inventions de génie, trouvailles de savants un peu fous, idées d'inventeurs, collectifs passionnés ou hasards heureux : chaque étape de cette frise est une piste pour inspirer l'avenir que nous avons aperçu.
+            </p>
+
+            <div class="accueil-actions">
+                <a href="#frise" class="bouton-principal">Explorer la frise (2026–2046)</a>
+            </div>
+        </section>
+
+        <div id="frise" class="fresque">
+            <div class="etape">
+                <div class="entete-annee">
+                    <span class="annee">2026</span>
                 </div>
-                <div id="game-over-screen" class="hidden">
-                    <h2>Fin de la visite</h2>
-                    <p>Score : <span id="final-score">0</span></p>
-                    <button id="restart-btn">Rejouer</button>
-                    <button class="exit-btn">Quitter le jeu</button>
+                <div class="contenu">
+                    <h3><a href="pages/page26-31.html" class="lien-bloc">Titre pour 2026</a></h3>
+                    <p>Tout le contenu de 2026 est affiché ici directement.</p>
                 </div>
-                <div id="hud" class="hidden">
-                    <div id="score-display">Score : <span id="current-score">0</span></div>
-                    <button class="exit-btn small-exit">Retour à la fresque</button>
+            </div>
+
+            <div class="etape">
+                <div class="entete-annee">
+                    <span class="annee">2031</span>
+                </div>
+                <div class="contenu">
+                    <h3><a href="pages/page31-36.html" class="lien-bloc">Titre pour 2031</a></h3>
+                    <p>Tout le contenu de 2031 est affiché ici directement.</p>
+                </div>
+            </div>
+
+            <div class="etape">
+                <div class="entete-annee">
+                    <span class="annee">2036</span>
+                </div>
+                <div class="contenu">
+                    <h3><a href="pages/page36-41.html" class="lien-bloc">Titre pour 2036</a></h3>
+                    <p>Tout le contenu de 2036 est affiché ici directement.</p>
+                </div>
+            </div>
+
+            <div class="etape">
+                <div class="entete-annee">
+                    <span class="annee">2041</span>
+                </div>
+                <div class="contenu">
+                    <h3><a href="pages/page41-46.html" class="lien-bloc">Titre pour 2041</a></h3>
+                    <p>Tout le contenu de 2041 est affiché ici directement.</p>
                 </div>
             </div>
         </div>
-    </div>
 
-    <script src="script.js"></script>
+        <div class="fin-de-page"></div>
+    </main>
+
+    <footer>
+        <p>Réalisé par le groupe red.</p>
+    </footer>
+
+    <script src="script.js" defer></script>
 </body>
 </html>
