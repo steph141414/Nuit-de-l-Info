@@ -7,17 +7,17 @@
   --carte: #ffffff;
   --fond: #f8fafc;
 }
-
+ 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-
+ 
 html {
   scroll-behavior: smooth;
 }
-
+ 
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--fond);
@@ -26,20 +26,20 @@ body {
   flex-direction: column;
   min-height: 100vh;
 }
-
+ 
 /* Header fixe style Apple */
 .header-apple {
   position: sticky;
   top: 0;
   z-index: 100;
   width: 100%;
-  height: 44px;
+  height: 56px;
   background: rgba(242, 242, 247, 0.82);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
-
+ 
 .header-inner {
   max-width: 720px;
   height: 100%;
@@ -47,28 +47,29 @@ body {
   padding: 0 20px;
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
+  gap: 28px;
 }
-
+ 
 .header-lien {
   text-decoration: none;
   color: var(--texte);
-  font-size: 0.85rem;
+  font-size: 1.05rem;
   font-weight: 500;
   letter-spacing: -0.01em;
   transition: color 0.2s ease;
 }
-
+ 
 .header-lien:hover {
   color: var(--accent);
 }
-
+ 
 /* Contenu principal */
 main {
   flex: 1;
   padding: 36px 20px 0;
 }
-
+ 
 /* Bloc d'accueil du musée */
 .accueil-musee {
   max-width: 720px;
@@ -78,9 +79,9 @@ main {
   border-radius: 14px;
   padding: 28px 32px;
   box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.05);
-  scroll-margin-top: 64px;
+  scroll-margin-top: 76px;
 }
-
+ 
 .badge-voyage {
   display: inline-block;
   background: var(--accent-doux);
@@ -91,7 +92,7 @@ main {
   border-radius: 999px;
   margin-bottom: 12px;
 }
-
+ 
 .accueil-musee h1 {
   font-size: 1.85rem;
   line-height: 1.2;
@@ -99,26 +100,26 @@ main {
   color: var(--texte);
   margin-bottom: 6px;
 }
-
+ 
 .accueil-musee .accroche {
   font-size: 0.98rem;
   font-weight: 600;
   color: var(--accent);
   margin-bottom: 18px;
 }
-
+ 
 .accueil-musee p {
   color: var(--muted);
   font-size: 0.98rem;
   line-height: 1.7;
   margin-bottom: 14px;
 }
-
+ 
 .accueil-musee p strong {
   color: var(--texte);
   font-weight: 600;
 }
-
+ 
 .accueil-actions {
   margin-top: 22px;
   padding-top: 18px;
@@ -127,7 +128,7 @@ main {
   flex-wrap: wrap;
   gap: 12px;
 }
-
+ 
 .bouton-principal {
   display: inline-block;
   text-decoration: none;
@@ -139,21 +140,21 @@ main {
   border-radius: 9px;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
-
+ 
 .bouton-principal:hover {
   opacity: 0.92;
   transform: translateY(-1px);
 }
-
+ 
 /* Frise chronologique */
 .fresque {
   position: relative;
   max-width: 720px;
   margin: 0 auto;
   padding-left: 44px;
-  scroll-margin-top: 64px;
+  scroll-margin-top: 76px;
 }
-
+ 
 .fresque::before {
   content: "";
   position: absolute;
@@ -163,7 +164,7 @@ main {
   width: 3px;
   background-color: var(--ligne);
 }
-
+ 
 .etape {
   position: relative;
   margin-bottom: 32px;
@@ -172,12 +173,12 @@ main {
   transform: translateY(30px);
   transition: opacity 0.7s ease-out, transform 0.7s ease-out;
 }
-
+ 
 .etape.visible {
   opacity: 1;
   transform: translateY(0);
 }
-
+ 
 .etape::before {
   content: "";
   position: absolute;
@@ -191,14 +192,14 @@ main {
   box-shadow: 0 0 0 2px var(--accent);
   z-index: 2;
 }
-
+ 
 .entete-annee {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 10px;
 }
-
+ 
 .entete-annee::before {
   content: "";
   width: 24px;
@@ -206,13 +207,13 @@ main {
   background-color: var(--ligne);
   margin-left: -34px;
 }
-
+ 
 .annee {
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--accent);
 }
-
+ 
 .contenu {
   background: var(--carte);
   border: 1px solid #e2e8f0;
@@ -221,33 +222,33 @@ main {
   box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.05);
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
-
+ 
 .etape:hover .contenu {
   border-color: var(--accent);
   transform: translateY(-2px);
 }
-
+ 
 .lien-bloc {
   text-decoration: none;
   color: inherit;
 }
-
+ 
 .lien-bloc::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-
+ 
 .contenu h3 {
   font-size: 1.05rem;
   margin-bottom: 6px;
 }
-
+ 
 .contenu p {
   color: var(--muted);
   line-height: 1.6;
 }
-
+ 
 .contenu h3,
 .contenu h3 a,
 .lien-bloc {
@@ -256,7 +257,7 @@ main {
   padding: 0;
   box-shadow: none;
 }
-
+ 
 .fresque .contenu h3 a.lien-bloc {
   border: none;
   background: none;
@@ -264,12 +265,94 @@ main {
   box-shadow: none;
   font-size: inherit;
 }
-
+ 
+/* Galerie d'images en bas de page */
+.galerie-musee {
+  max-width: 720px;
+  margin: 56px auto 0;
+  scroll-margin-top: 76px;
+}
+ 
+.galerie-musee h2 {
+  font-size: 1.45rem;
+  color: var(--texte);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+ 
+.galerie-sous-titre {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+ 
+.galerie-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+ 
+.galerie-carte {
+  background: var(--carte);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out, border-color 0.25s ease;
+}
+ 
+.galerie-carte.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+ 
+.galerie-carte:hover {
+  border-color: var(--accent);
+}
+ 
+.galerie-image-wrap {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+ 
+.galerie-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+ 
+.galerie-carte:hover .galerie-image-wrap img {
+  transform: scale(1.04);
+}
+ 
+.galerie-carte figcaption {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+ 
+.galerie-carte figcaption strong {
+  font-size: 0.95rem;
+  color: var(--texte);
+}
+ 
+.galerie-carte figcaption span {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+ 
 /* Zone d'espace en fin de page */
 .fin-de-page {
   height: 80px;
 }
-
+ 
 /* Footer */
 footer {
   max-width: 720px;
@@ -281,34 +364,39 @@ footer {
   color: var(--muted);
   font-size: 0.9rem;
 }
-
+ 
 .group_name {
   position: relative;
   display: inline-block;
   color: red;
   text-decoration: none;
 }
-
-.group_name:hover,.group_name:focus {
+ 
+.group_name:hover,
+.group_name:focus {
   color: #0f0; /* vert */
 }
-
-.group_name::before,.group_name::after {
+ 
+.group_name::before,
+.group_name::after {
   content: attr(data-text);
   position: absolute;
   inset: 0;
   opacity: 0;
 }
-
-.group_name:hover::before,.group_name:focus::before {
+ 
+.group_name:hover::before,
+.group_name:focus::before {
   opacity: 1;
   animation: group_name-1 0.4s infinite linear alternate-reverse;
 }
-.group_name:hover::after,.group_name:focus::after {
+ 
+.group_name:hover::after,
+.group_name:focus::after {
   opacity: 1;
   animation: group_name-2 0.4s infinite linear alternate-reverse;
 }
-
+ 
 .group_name__tooltip {
   position: absolute;
   bottom: 100%;
@@ -326,12 +414,13 @@ footer {
   pointer-events: none;
   transition: opacity 0.2s, transform 0.2s;
 }
-
-.group_name:hover .group_name__tooltip,.group_name:focus .group_name__tooltip {
+ 
+.group_name:hover .group_name__tooltip,
+.group_name:focus .group_name__tooltip {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
-
+ 
 @keyframes group_name-1 {
   0%   { clip-path: inset(10% 0 80% 0); transform: translate(-3px, 0); }
   25%  { clip-path: inset(60% 0 10% 0); transform: translate(3px, 0); }
@@ -339,7 +428,7 @@ footer {
   75%  { clip-path: inset(80% 0 5% 0);  transform: translate(2px, 0); }
   100% { clip-path: inset(45% 0 35% 0); transform: translate(-3px, 0); }
 }
-
+ 
 @keyframes group_name-2 {
   0%   { clip-path: inset(70% 0 10% 0); transform: translate(3px, 0); }
   25%  { clip-path: inset(15% 0 70% 0); transform: translate(-3px, 0); }
@@ -347,23 +436,13 @@ footer {
   75%  { clip-path: inset(5% 0 85% 0);  transform: translate(-2px, 0); }
   100% { clip-path: inset(25% 0 55% 0); transform: translate(3px, 0); }
 }
-
-@media (max-width: 600px) {
-  .accueil-musee {
-    padding: 22px 20px;
-  }
-
-  .accueil-musee h1 {
-    font-size: 1.5rem;
-  }
-}
-
+ 
 /* --- Styles du Jeu --- */
-
+ 
 #play-game-btn {
   position: fixed;
-  bottom: 20px; /* Positionnement en bas */
-  right: 20px; /* Positionnement à droite */
+  bottom: 20px;
+  right: 20px;
   width: 45px;
   height: 45px;
   cursor: pointer;
@@ -376,18 +455,18 @@ footer {
   justify-content: center;
   align-items: center;
 }
-
+ 
 #play-game-btn img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.3));
 }
-
+ 
 #play-game-btn:hover {
   transform: scale(1.1);
 }
-
+ 
 #game-overlay {
   position: fixed;
   top: 0;
@@ -400,30 +479,30 @@ footer {
   justify-content: center;
   align-items: center;
 }
-
+ 
 #game-overlay.hidden {
   display: none !important;
 }
-
+ 
 #game-container {
   position: relative;
   width: 100vw;
   height: 100vh;
   max-width: calc(100vh * (2 / 3));
   max-height: calc(100vw * (3 / 2));
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   background-color: var(--fond);
   border: 2px solid var(--ligne);
   border-radius: 12px;
   overflow: hidden;
 }
-
+ 
 canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
-
+ 
 #ui-layer {
   position: absolute;
   top: 0;
@@ -437,8 +516,9 @@ canvas {
   align-items: center;
   text-align: center;
 }
-
-#start-screen, #game-over-screen {
+ 
+#start-screen,
+#game-over-screen {
   background: var(--carte);
   padding: 30px;
   border-radius: 12px;
@@ -449,15 +529,17 @@ canvas {
   flex-direction: column;
   gap: 12px;
 }
-
-#start-screen h1, #game-over-screen h2 {
+ 
+#start-screen h1,
+#game-over-screen h2 {
   margin-top: 0;
   color: var(--texte);
   font-size: 1.85rem;
   letter-spacing: -0.02em;
 }
-
-button.game-btn, #ui-layer button {
+ 
+button.game-btn,
+#ui-layer button {
   padding: 12px 24px;
   font-size: 16px;
   font-weight: bold;
@@ -468,20 +550,21 @@ button.game-btn, #ui-layer button {
   border-radius: 8px;
   transition: opacity 0.2s, transform 0.2s;
 }
-
-button.game-btn:hover, #ui-layer button:hover {
+ 
+button.game-btn:hover,
+#ui-layer button:hover {
   opacity: 0.92;
   transform: translateY(-1px);
 }
-
+ 
 .exit-btn {
   background-color: var(--muted) !important;
 }
-
+ 
 .hidden {
   display: none !important;
 }
-
+ 
 #hud {
   position: absolute;
   top: 15px;
@@ -491,7 +574,7 @@ button.game-btn:hover, #ui-layer button:hover {
   justify-content: space-between;
   pointer-events: auto;
 }
-
+ 
 #score-display {
   font-size: 18px;
   font-weight: bold;
@@ -500,9 +583,9 @@ button.game-btn:hover, #ui-layer button:hover {
   padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
-
+ 
 .small-exit {
   padding: 8px 12px;
   font-size: 14px;
@@ -545,5 +628,16 @@ button.game-btn:hover, #ui-layer button:hover {
   100% {
     transform: translate(var(--dx), var(--dy)) scale(0);
     opacity: 0;
+  }
+}
+ 
+/* Responsive */
+@media (max-width: 600px) {
+  .accueil-musee {
+    padding: 22px 20px;
+  }
+ 
+  .accueil-musee h1 {
+    font-size: 1.5rem;
   }
 }
