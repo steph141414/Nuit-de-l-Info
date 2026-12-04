@@ -20,7 +20,7 @@ body {
   padding: 40px 20px;
 }
 
-body > div:first-child {
+body > div:first-child:not(#game-overlay):not(.fresque) {
   max-width: 720px;
   margin: 0 auto 32px;
   display: flex;
@@ -151,4 +151,151 @@ body > div:first-child a:hover {
   padding: 0;
   box-shadow: none;
   font-size: inherit;
+}
+
+/* --- Styles du Jeu --- */
+
+#play-game-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  z-index: 50;
+  transition: transform 0.2s;
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#play-game-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.2));
+}
+
+#play-game-btn:hover {
+  transform: scale(1.1);
+}
+
+#game-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(248, 250, 252, 0.95);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#game-overlay.hidden {
+  display: none !important;
+}
+
+#game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  max-width: calc(100vh * (2 / 3));
+  max-height: calc(100vw * (3 / 2));
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  background-color: var(--fond);
+  border: 2px solid var(--ligne);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#ui-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#start-screen, #game-over-screen {
+  background: var(--carte);
+  padding: 30px;
+  border-radius: 12px;
+  pointer-events: auto;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+h1, h2 {
+  margin-top: 0;
+  color: var(--texte);
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.exit-btn {
+  background-color: var(--muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+#hud {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: auto;
+}
+
+#score-display {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--texte);
+  background: var(--carte);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.small-exit {
+  padding: 8px 12px;
+  font-size: 14px;
 }
